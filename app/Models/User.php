@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use App\Models\Task;
+use App\Models\Notification;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -57,5 +58,10 @@ public function assignedTasks()
 public function createdTasks()
 {
     return $this->hasMany(Task::class, 'created_by');
+}
+// Notifications received by this user
+public function notifications()
+{
+    return $this->hasMany(Notification::class);
 }
 }

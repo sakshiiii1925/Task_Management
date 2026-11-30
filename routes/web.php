@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\EmployeeReportController;
 use App\Http\Controllers\AllEmployeeReportController;
+use App\Http\Controllers\NotificationController;
 
 Route::get('/tasks', [TaskController::class, 'index']);
 Route::get('/', function () {
@@ -121,4 +122,24 @@ Route::get('/manager/reports/all-employees',
 Route::get('/manager/reports/all-employees/excel',
     [AllEmployeeReportController::class, 'downloadExcel']
 )->name('manager.reports.all-employees.excel');
+});
+// Notification Routes - Managers and Employees
+Route::middleware(['auth'])->group(function () {
+
+    // Display notifications
+    Route::get('/notifications', [NotificationController::class, 'index'])
+        ->name('notifications.index');
+
+    // Mark one notification as read
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])
+        ->name('notifications.read');
+
+    // Mark all notifications as read
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
+        ->name('notifications.read-all');
+
+    // Delete notification
+    Route::delete('/notifications/{id}', [NotificationController::class, 'destroy'])
+        ->name('notifications.destroy');
+
 });

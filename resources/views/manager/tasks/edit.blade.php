@@ -90,6 +90,25 @@
                         @enderror
                     </div>
 
+<div class="mb-3">
+    <label class="form-label">Task Priority</label>
+
+    <select name="priority" class="form-select" required>
+
+        @foreach(['Low', 'Medium', 'High'] as $priority)
+            <option value="{{ $priority }}"
+                {{ old('priority', $task->priority ?? 'Medium') == $priority ? 'selected' : '' }}>
+                {{ $priority }}
+            </option>
+        @endforeach
+
+    </select>
+
+    @error('priority')
+        <div class="text-danger">{{ $message }}</div>
+    @enderror
+</div>
+
                     <div class="mb-4">
                         <label class="form-label">Due Date</label>
 

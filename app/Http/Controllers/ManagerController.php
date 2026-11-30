@@ -51,12 +51,14 @@ class ManagerController extends Controller
 
     return view('manager.tasks.create', compact('employees'));
 }
+
 public function storeTask(Request $request)
 {
     $validated = $request->validate([
         'title' => 'required|string|max:255',
         'description' => 'nullable|string|max:1000',
         'status' => 'required|in:Pending,In Progress,Completed',
+        'priority' => 'required|in:Low,Medium,High',
         'due_date' => 'nullable|date',
         'assigned_to' => 'required|exists:users,id',
     ]);
@@ -64,21 +66,46 @@ public function storeTask(Request $request)
     $employee = User::where('role', 'employee')
         ->findOrFail($validated['assigned_to']);
 
-    Task::create([
+    // Create the task
+    $task = Task::create([
         'title' => $validated['title'],
         'description' => $validated['description'],
         'status' => $validated['status'],
+        'priority' => $validated['priority'],
         'due_date' => $validated['due_date'],
         'assigned_to' => $employee->id,
         'created_by' => Auth::id(),
     ]);
 
+    // Notify the assigned employee
+    $employee->notifications()->create([
+        'title' => 'New Task Assigned',
+        'message' => 'A new task "' . $task->title . '" has been assigned to you.',
+        'type' => 'task_assigned',
+        'task_id' => $task->id,
+    ]);
+
     return redirect('/manager/dashboard')
         ->with('success', 'Task assigned successfully!');
 }
-public function taskProgress()
+
+  
+
+public function taskProgress(Request $request)
 {
-    $tasks = Task::with('assignedEmployee')->get();
+    // Validate priority filter
+    $validated = $request->validate([
+        'priority' => 'nullable|in:Low,Medium,High',
+    ]);
+
+    // Get tasks with optional priority filter
+    $taskQuery = Task::with('assignedEmployee');
+
+    if (!empty($validated['priority'])) {
+        $taskQuery->where('priority', $validated['priority']);
+    }
+
+    $tasks = $taskQuery->latest()->get();
 
     // Total tasks
     $totalTasks = Task::count();
@@ -89,19 +116,23 @@ public function taskProgress()
     // In Progress tasks
     $inProgressTasks = Task::where('status', 'In Progress')->count();
 
-    // Overdue tasks (past due date and not completed)
+    // Overdue tasks
     $dueTasks = Task::whereDate('due_date', '<', today())
         ->where('status', '!=', 'Completed')
         ->count();
+
+    $selectedPriority = $validated['priority'] ?? '';
 
     return view('manager.tasks.progress', compact(
         'tasks',
         'totalTasks',
         'completedTasks',
         'inProgressTasks',
-        'dueTasks'
+        'dueTasks',
+        'selectedPriority'
     ));
 }
+
 // Show Edit Task Form
 public function editTask($id)
 {
@@ -114,12 +145,14 @@ public function editTask($id)
 
 
 // Update Task
+
 public function updateTask(Request $request, $id)
 {
     $validated = $request->validate([
         'title' => 'required|string|max:255',
         'description' => 'nullable|string|max:1000',
         'status' => 'required|in:Pending,In Progress,Completed',
+        'priority' => 'required|in:Low,Medium,High',
         'due_date' => 'nullable|date',
         'assigned_to' => 'required|exists:users,id',
     ]);
@@ -133,6 +166,7 @@ public function updateTask(Request $request, $id)
         'title' => $validated['title'],
         'description' => $validated['description'],
         'status' => $validated['status'],
+        'priority' => $validated['priority'],
         'due_date' => $validated['due_date'],
         'assigned_to' => $employee->id,
     ]);
@@ -140,7 +174,6 @@ public function updateTask(Request $request, $id)
     return redirect('/manager/tasks/progress')
         ->with('success', 'Task updated successfully!');
 }
-
 
 // Delete Task
 public function deleteTask($id)

@@ -93,6 +93,61 @@
 
 </div>
 
+{{-- Priority Filter --}}
+<div class="task-card mb-3">
+
+    <form action="{{ url('/manager/tasks/progress') }}"
+          method="GET">
+
+        <div class="row align-items-end">
+
+            <div class="col-md-4">
+                <label class="form-label">
+                    Filter by Priority
+                </label>
+
+                <select name="priority" class="form-select">
+
+                    <option value="">All Priorities</option>
+
+                    <option value="High"
+                        {{ ($selectedPriority ?? '') == 'High' ? 'selected' : '' }}>
+                        High
+                    </option>
+
+                    <option value="Medium"
+                        {{ ($selectedPriority ?? '') == 'Medium' ? 'selected' : '' }}>
+                        Medium
+                    </option>
+
+                    <option value="Low"
+                        {{ ($selectedPriority ?? '') == 'Low' ? 'selected' : '' }}>
+                        Low
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-md-4 mt-3 mt-md-0">
+
+                <button type="submit" class="btn btn-orange">
+                    <i class="bi bi-funnel me-1"></i>
+                    Apply Filter
+                </button>
+
+                <a href="{{ url('/manager/tasks/progress') }}"
+                   class="btn btn-outline-secondary">
+                    Reset
+                </a>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
 
     <div class="card p-3 mt-3">
 
@@ -104,6 +159,7 @@
                     <tr>
                         <th>Task ID</th>
                         <th>Task Title</th>
+                        <th>Priority</th>
                         <th>Assigned Employee</th>
                         <th>Status</th>
                         <th>Due Date</th>
@@ -119,7 +175,26 @@
                             <td>{{ $task->id }}</td>
 
                             <td>{{ $task->title }}</td>
+<td>
+    @if($task->priority == 'High')
+        <span class="badge bg-danger">
+            <i class="bi bi-exclamation-circle me-1"></i>
+            High
+        </span>
 
+    @elseif($task->priority == 'Medium')
+        <span class="badge bg-warning text-dark">
+            <i class="bi bi-dash-circle me-1"></i>
+            Medium
+        </span>
+
+    @else
+        <span class="badge bg-success">
+            <i class="bi bi-arrow-down-circle me-1"></i>
+            Low
+        </span>
+    @endif
+</td>
                             <td>
                                 {{ $task->assignedEmployee?->name ?? 'Not Assigned' }}
                             </td>
@@ -174,7 +249,7 @@
                     @empty
 
                         <tr>
-                            <td colspan="6" class="text-center">
+                            <td colspan="7" class="text-center">
                                 No tasks found.
                             </td>
                         </tr>

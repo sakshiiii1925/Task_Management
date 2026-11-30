@@ -78,6 +78,27 @@
                     </select>
                 </div>
 
+<div class="mb-3">
+    <label class="form-label">Task Priority</label>
+
+    <select name="priority" class="form-select" required>
+        <option value="Low"
+            {{ old('priority', 'Medium') == 'Low' ? 'selected' : '' }}>
+            Low
+        </option>
+
+        <option value="Medium"
+            {{ old('priority', 'Medium') == 'Medium' ? 'selected' : '' }}>
+            Medium
+        </option>
+
+        <option value="High"
+            {{ old('priority') == 'High' ? 'selected' : '' }}>
+            High
+        </option>
+    </select>
+</div>
+
                 <div class="mb-4">
                     <label class="form-label">Due Date</label>
 

@@ -426,6 +426,31 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
         My Profile
     </a>
 </li>
+
+{{-- Notification Bell --}}
+<li class="nav-item">
+    <a class="nav-link position-relative"
+       href="{{ url('/notifications') }}">
+
+        <i class="bi bi-bell-fill fs-5"></i>
+        Notifications
+
+        @php
+            $unreadCount = Auth::user()
+                ->notifications()
+                ->where('is_read', false)
+                ->count();
+        @endphp
+
+        @if($unreadCount > 0)
+            <span class="badge bg-danger rounded-pill">
+                {{ $unreadCount }}
+            </span>
+        @endif
+
+    </a>
+</li>
+
 <li class="nav-item ms-lg-3">
     <form action="{{ url('/logout') }}" method="POST" id="logoutForm">
         @csrf

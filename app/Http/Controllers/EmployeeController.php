@@ -7,12 +7,36 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 class EmployeeController extends Controller
 {
-   public function dashboard()
+   
+public function dashboard()
 {
+    // Get tasks assigned to the logged-in employee
     $tasks = Auth::user()->assignedTasks()->latest()->get();
 
-    return view('employee.dashboard', compact('tasks'));
+    // Task statistics
+    $totalTasks = $tasks->count();
+
+    $completedTasks = $tasks->where('status', 'Completed')->count();
+
+    $pendingTasks = $tasks->where('status', 'Pending')->count();
+
+    $inProgressTasks = $tasks->where('status', 'In Progress')->count();
+
+    // Personal completion percentage
+    $completionPercentage = $totalTasks > 0
+        ? round(($completedTasks / $totalTasks) * 100, 2)
+        : 0;
+
+    return view('employee.dashboard', compact(
+        'tasks',
+        'totalTasks',
+        'completedTasks',
+        'pendingTasks',
+        'inProgressTasks',
+        'completionPercentage'
+    ));
 }
+
 
 public function create()
 {
@@ -54,6 +78,7 @@ public function index(Request $request)
 
     return view('manager.employees.index', compact('employees', 'search'));
 }
+
 public function updateTaskStatus(Request $request, $id)
 {
     $validated = $request->validate([
@@ -63,13 +88,35 @@ public function updateTaskStatus(Request $request, $id)
     // Find only a task assigned to the logged-in employee
     $task = Auth::user()->assignedTasks()->findOrFail($id);
 
+    $oldStatus = $task->status;
+
+    // Update task status
     $task->update([
         'status' => $validated['status'],
     ]);
 
+    // Notify manager when task is completed
+    if (
+        $validated['status'] === 'Completed' &&
+        $oldStatus !== 'Completed'
+    ) {
+        $manager = User::find($task->created_by);
+
+        if ($manager && $manager->role === 'manager') {
+            $manager->notifications()->create([
+                'title' => 'Task Completed',
+                'message' => Auth::user()->name .
+                    ' has completed the task "' . $task->title . '".',
+                'type' => 'task_completed',
+                'task_id' => $task->id,
+            ]);
+        }
+    }
+
     return redirect('/employee/dashboard')
         ->with('success', 'Task status updated successfully!');
 }
+
 public function edit($id)
 {
     $employee = User::where('role', 'employee')
