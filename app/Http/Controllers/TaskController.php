@@ -9,11 +9,11 @@ class TaskController extends Controller
 {
     // Display all tasks
     public function index()
-    {
-        $tasks = Task::all();
+{
+    $tasks = Task::with('attachments.user')->get();
 
-        return view('tasks.index', compact('tasks'));
-    }
+    return view('tasks.index', compact('tasks'));
+}
 
     // Display the task form
     public function create()
@@ -22,24 +22,53 @@ class TaskController extends Controller
     }
 
     // Save a new task
-    public function store(Request $request)
-    {
-        $request->validate([
-            'title' => 'required|max:255',
-            'description' => 'nullable',
-            'status' => 'required',
-            'due_date' => 'nullable|date',
-        ]);
+   
 
-        Task::create([
-            'title' => $request->title,
-            'description' => $request->description,
-            'status' => $request->status,
-            'due_date' => $request->due_date,
-        ]);
+public function store(Request $request)
+{
+    // Validate task details and attachment
+    $validated = $request->validate([
+        'title' => 'required|max:255',
+        'description' => 'nullable',
+        'status' => 'required|in:Pending,In Progress,Completed',
+        'due_date' => 'nullable|date',
+        'attachment' => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png,txt|max:5120',
+    ]);
 
-        return redirect('/tasks')->with('success', 'Task added successfully!');
+    // Create task
+    dd([
+    'has_file' => $request->hasFile('attachment'),
+    'file' => $request->file('attachment'),
+    'all_inputs' => $request->all(),
+]);
+    $task = Task::create([
+        'title' => $validated['title'],
+        'description' => $validated['description'] ?? null,
+        'status' => $validated['status'],
+        'due_date' => $validated['due_date'] ?? null,
+    ]);
+
+    // Save attachment if a file was selected
+    if ($request->hasFile('attachment')) {
+
+        $file = $request->file('attachment');
+
+        $path = $file->store('attachments', 'public');
+
+        \App\Models\Attachment::create([
+            'task_id' => $task->id,
+            'user_id' => auth()->id(),
+            'file_name' => $file->getClientOriginalName(),
+            'file_path' => $path,
+            'file_type' => $file->getClientMimeType(),
+            'file_size' => $file->getSize(),
+        ]);
     }
+
+    return redirect('/tasks')
+        ->with('success', 'Task created successfully!');
+}
+
     public function edit($id)
 {
     $task = Task::findOrFail($id);

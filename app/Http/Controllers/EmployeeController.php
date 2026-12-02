@@ -10,9 +10,12 @@ class EmployeeController extends Controller
    
 public function dashboard()
 {
-    // Get tasks assigned to the logged-in employee
-    $tasks = Auth::user()->assignedTasks()->latest()->get();
-
+    // Get assigned tasks with their comments and comment authors
+    $tasks = Auth::user()
+    ->assignedTasks()
+    ->with(['comments.user', 'attachments.user'])
+    ->latest()
+    ->get();
     // Task statistics
     $totalTasks = $tasks->count();
 
@@ -35,8 +38,7 @@ public function dashboard()
         'inProgressTasks',
         'completionPercentage'
     ));
-}
-
+}  
 
 public function create()
 {

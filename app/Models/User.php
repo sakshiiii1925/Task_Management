@@ -9,6 +9,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use App\Models\Task;
 use App\Models\Notification;
+use App\Models\TaskComment;
+use App\Models\Attachment;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -63,5 +65,14 @@ public function createdTasks()
 public function notifications()
 {
     return $this->hasMany(Notification::class);
+}
+// Get all comments written by this user
+public function taskComments()
+{
+    return $this->hasMany(TaskComment::class);
+}
+public function attachments()
+{
+    return $this->hasMany(Attachment::class);
 }
 }

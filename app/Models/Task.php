@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
+use App\Models\TaskComment;
+use App\Models\Attachment;
 
 class Task extends Model
 {
@@ -28,4 +30,13 @@ class Task extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+    // Get all comments for this task
+public function comments()
+{
+    return $this->hasMany(TaskComment::class);
+}
+public function attachments()
+{
+    return $this->hasMany(Attachment::class);
+}
 }

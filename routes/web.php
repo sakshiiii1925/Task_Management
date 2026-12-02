@@ -10,7 +10,8 @@ use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\EmployeeReportController;
 use App\Http\Controllers\AllEmployeeReportController;
 use App\Http\Controllers\NotificationController;
-
+use App\Http\Controllers\TaskCommentController;
+use App\Http\Controllers\AttachmentController;
 Route::get('/tasks', [TaskController::class, 'index']);
 Route::get('/', function () {
     return view('welcome');
@@ -141,5 +142,24 @@ Route::middleware(['auth'])->group(function () {
     // Delete notification
     Route::delete('/notifications/{id}', [NotificationController::class, 'destroy'])
         ->name('notifications.destroy');
+        // Task Comments
+Route::post('/tasks/{taskId}/comments', [TaskCommentController::class, 'store'])
+    ->name('tasks.comments.store');
+    // Edit Comment
+Route::get('/comments/{id}/edit', [TaskCommentController::class, 'edit'])
+    ->name('comments.edit');
+
+// Update Comment
+Route::put('/comments/{id}', [TaskCommentController::class, 'update'])
+    ->name('comments.update');
+
+// Delete Comment
+Route::delete('/comments/{id}', [TaskCommentController::class, 'destroy'])
+    ->name('comments.destroy');
+    Route::post('/tasks/{taskId}/attachments', [AttachmentController::class, 'store'])
+    ->name('attachments.store');
+    Route::get('/attachments/{id}/download',
+    [AttachmentController::class, 'download']
+)->name('attachments.download');
 
 });

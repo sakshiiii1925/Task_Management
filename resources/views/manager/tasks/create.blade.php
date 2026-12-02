@@ -18,7 +18,9 @@
                 </div>
             @endif
 
-            <form action="{{ url('/manager/tasks') }}" method="POST">
+            <form action="{{ url('/manager/tasks') }}"
+      method="POST"
+      enctype="multipart/form-data">
                 @csrf
 
                 <div class="mb-3">
@@ -108,7 +110,24 @@
                         class="form-control"
                         value="{{ old('due_date') }}">
                 </div>
+{{-- Task Attachment --}}
 
+<div class="mb-4">
+    <label class="form-label">
+        <i class="bi bi-paperclip me-1"></i>
+        Attach Task File (Optional)
+    </label>
+
+    <input
+        type="file"
+        name="attachment"
+        class="form-control"
+        accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt">
+
+    <small class="text-muted">
+        Allowed: PDF, Word, Excel, JPG, PNG and TXT. Maximum size: 5 MB.
+    </small>
+</div>
                 <button type="submit" class="btn btn-orange w-100">
                     Assign Task
                 </button>

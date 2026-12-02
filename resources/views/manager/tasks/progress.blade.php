@@ -263,7 +263,117 @@
         </div>
 
     </div>
+       
 
+{{-- Task Discussions --}}
+<h4 class="mt-4 mb-3">
+    <i class="bi bi-chat-dots me-2"></i>
+    Task Discussions
+</h4>
+
+@foreach($tasks as $task)
+
+    <div class="task-card mb-3">
+
+        <h5>{{ $task->title }}</h5>
+
+        <p class="text-muted mb-3">
+            Task ID: {{ $task->id }}
+        </p>
+
+        {{-- Existing Comments --}}
+        <h6>Comments</h6>
+
+        @forelse($task->comments as $comment)
+
+            <div class="border rounded p-3 mb-2">
+
+                <div class="d-flex justify-content-between flex-wrap">
+
+                    <strong>
+                        <i class="bi bi-person-circle me-1"></i>
+                        {{ $comment->user->name ?? 'Unknown User' }}
+                    </strong>
+
+                    <small class="text-muted">
+                        {{ $comment->created_at->format('d M Y, h:i A') }}
+                    </small>
+
+                </div>
+
+                <p class="mb-0 mt-2">
+                    {{ $comment->comment }}
+                </p>
+{{-- Edit and Delete Comment Buttons --}}
+@if($comment->user_id == Auth::id())
+
+    <div class="d-flex gap-2 mt-2">
+
+        <a href="{{ route('comments.edit', $comment->id) }}"
+           class="btn btn-sm btn-outline-primary">
+
+            <i class="bi bi-pencil-square"></i>
+            Edit
+
+        </a>
+
+        <form action="{{ route('comments.destroy', $comment->id) }}"
+              method="POST"
+              onsubmit="return confirm('Are you sure you want to delete this comment?');">
+
+            @csrf
+            @method('DELETE')
+
+            <button type="submit" class="btn btn-sm btn-danger">
+
+                <i class="bi bi-trash"></i>
+                Delete
+
+            </button>
+
+        </form>
+
+    </div>
+
+@endif
+            </div>
+
+        @empty
+
+            <p class="text-muted">
+                No comments yet.
+            </p>
+
+        @endforelse
+
+        {{-- Manager Comment Form --}}
+        <form action="{{ route('tasks.comments.store', $task->id) }}"
+              method="POST"
+              class="mt-3">
+
+            @csrf
+
+            <label class="form-label">
+                <strong>Write a Comment</strong>
+            </label>
+
+            <textarea name="comment"
+                      class="form-control mb-2"
+                      rows="2"
+                      maxlength="2000"
+                      placeholder="Write your reply..."
+                      required></textarea>
+
+            <button type="submit" class="btn btn-orange">
+                <i class="bi bi-send me-1"></i>
+                Post Comment
+            </button>
+
+        </form>
+
+    </div>
+
+@endforeach
 </div>
 
 @endsection

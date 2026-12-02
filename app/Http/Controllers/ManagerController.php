@@ -99,7 +99,10 @@ public function taskProgress(Request $request)
     ]);
 
     // Get tasks with optional priority filter
-    $taskQuery = Task::with('assignedEmployee');
+    $taskQuery = Task::with([
+    'assignedEmployee',
+    'comments.user'
+]);
 
     if (!empty($validated['priority'])) {
         $taskQuery->where('priority', $validated['priority']);

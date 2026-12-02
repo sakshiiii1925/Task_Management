@@ -413,13 +413,21 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
                         @elseif(Auth::user()->role == 'employee')
 
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ url('/employee/dashboard') }}">
-                                    Dashboard
-                                </a>
-                            </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url('/employee/dashboard') }}">
+            <i class="bi bi-speedometer2 me-1"></i>
+            Dashboard
+        </a>
+    </li>
 
-                        @endif
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url('/tasks') }}">
+            <i class="bi bi-list-task me-1"></i>
+            All Tasks
+        </a>
+    </li>
+
+@endif
                         <li class="nav-item">
     <a class="nav-link" href="{{ route('profile.edit') }}">
         <i class="bi bi-person-circle me-1"></i>

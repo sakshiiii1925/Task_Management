@@ -28,7 +28,9 @@
                 </div>
             @endif
 
-            <form action="{{ route('tasks.store') }}" method="POST">
+           <form action="{{ route('tasks.store') }}"
+      method="POST"
+      enctype="multipart/form-data">
 
                 @csrf
 
@@ -101,7 +103,24 @@
                         value="{{ old('due_date') }}"
                     >
                 </div>
+<!-- Task Attachment -->
+<div class="mb-4">
+    <label class="form-label fw-semibold">
+        <i class="bi bi-paperclip me-1"></i>
+        Attach Task File (Optional)
+    </label>
 
+    <input
+        type="file"
+        name="attachment"
+        class="form-control"
+        accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt"
+    >
+
+    <small class="text-muted">
+        Maximum file size: 5 MB
+    </small>
+</div>
                 <!-- Buttons -->
                 <div class="d-flex gap-2">
 

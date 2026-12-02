@@ -1,11 +1,4 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Task Manager</title>
-</head>
-<body>
 
-   
 @extends('layouts.app')
 
 @section('title', 'All Tasks')
@@ -18,9 +11,7 @@
         <p class="text-muted">Manage and track all your tasks.</p>
     </div>
 
-    <a href="{{ url('/tasks/create') }}" class="btn btn-orange">
-        + Add New Task
-    </a>
+    
 </div>
 
 @if(session('success'))
@@ -79,23 +70,90 @@
 
             <div class="d-flex gap-2">
 
-                <a href="{{ route('tasks.edit', $task->id) }}"
-                   class="btn btn-sm btn-outline-primary">
-                    Edit
-                </a>
+                
 
-                <form action="{{ route('tasks.destroy', $task->id) }}" method="POST">
-                    @csrf
-                    @method('DELETE')
-
-                    <button type="submit"
-                        class="btn btn-sm btn-outline-danger"
-                        onclick="return confirm('Are you sure you want to delete this task?')">
-                        Delete
-                    </button>
-                </form>
+               
 
             </div>
+
+        </div>
+
+        <hr>
+
+        {{-- File Attachments Section --}}
+
+        <div class="mt-3">
+
+            <h6 class="fw-bold mb-3">
+                <i class="bi bi-paperclip"></i>
+                Task Attachments
+            </h6>
+
+            <form action="{{ route('attachments.store', $task->id) }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                @csrf
+
+                <div class="row g-2 align-items-center">
+
+                    <div class="col-md-8">
+                        <input type="file"
+                               name="attachment"
+                               class="form-control"
+                               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt"
+                               required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-orange w-100">
+                            <i class="bi bi-upload"></i>
+                            Upload File
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+{{-- Display Uploaded Attachments --}}
+
+<div class="mt-4">
+
+    <h6 class="fw-bold mb-3">
+        Uploaded Files
+    </h6>
+
+    @forelse($task->attachments as $attachment)
+
+        <div class="d-flex justify-content-between align-items-center border rounded p-3 mb-2">
+
+            <div>
+                <i class="bi bi-file-earmark-text text-danger me-2"></i>
+
+                <strong>
+                    {{ $attachment->file_name }}
+                </strong>
+
+                <br>
+
+                <small class="text-muted">
+                    Uploaded by:
+                    {{ $attachment->user->name ?? 'Unknown' }}
+                </small>
+            </div>
+
+        </div>
+
+    @empty
+
+        <p class="text-muted">
+            No files uploaded yet.
+        </p>
+
+    @endforelse
+
+</div>
 
         </div>
 
@@ -115,9 +173,3 @@
 @endforelse
 
 @endsection
-
-
-
-
-</body>
-</html>
