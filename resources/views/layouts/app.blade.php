@@ -355,6 +355,174 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
     padding: 10px 22px !important;
     font-weight: 600 !important;
 }
+/* Compact Task Discussion Cards */
+.discussion-card {
+    padding: 16px !important;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.discussion-card h5 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.discussion-card h6 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.discussion-card p,
+.discussion-card small {
+    font-size: 13px;
+}
+
+.discussion-card .border.rounded {
+    padding: 10px !important;
+    margin-bottom: 8px !important;
+}
+
+.discussion-card textarea {
+    font-size: 13px;
+}
+
+.discussion-card .btn {
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+/* Employee Dashboard - Compact Summary */
+.employee-summary-card {
+    padding: 18px !important;
+    border-radius: 14px;
+}
+
+.employee-summary-card h5 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Small Progress Chart */
+.employee-chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 190px;
+    height: 155px;
+    margin: 0 auto;
+}
+
+/* Compact Assigned Task Cards */
+.employee-task-card {
+    padding: 18px !important;
+    border-radius: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.employee-task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.employee-task-card h4 {
+    font-size: 18px;
+    font-weight: 650;
+    margin-bottom: 12px;
+}
+
+.employee-task-card h5 {
+    font-size: 15px;
+}
+
+.employee-task-card p {
+    font-size: 13px;
+}
+
+.employee-task-card .form-select {
+    font-size: 13px;
+}
+
+.employee-task-card .btn {
+    font-size: 13px;
+}
+
+.employee-task-card hr {
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+.employee-task-card .border.rounded {
+    padding: 10px !important;
+    margin-bottom: 8px !important;
+}
+
+.employee-task-card textarea {
+    font-size: 13px;
+}
+
+/* Professional Employee Task Cards */
+
+.employee-task-card {
+    padding: 18px !important;
+    border: 1px solid #f1d5dc;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.employee-task-title {
+    font-size: 17px;
+    font-weight: 650;
+    color: #27272a;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.employee-task-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #fff1f2;
+    border-radius: 10px;
+}
+
+.employee-task-description {
+    color: #52525b;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.employee-status-form {
+    padding: 12px;
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+}
+
+.employee-status-form .form-select {
+    min-width: 0;
+}
+
+.employee-task-card .badge {
+    font-weight: 600;
+    padding: 6px 9px;
+}
+
+@media (max-width: 576px) {
+    .employee-task-card {
+        padding: 14px !important;
+    }
+
+    .employee-task-info {
+        padding: 10px;
+    }
+
+    .employee-task-title {
+        font-size: 16px;
+    }
+}
+
 </style>
     
 </head>

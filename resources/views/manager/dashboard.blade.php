@@ -9,12 +9,21 @@
 
     <h2 class="page-title mb-4">Manager Dashboard</h2>
 
-    <div class="task-card mb-4">
-        <h4>Welcome, Manager!</h4>
-        <p class="text-muted mb-0">
-            Manage employees, assign tasks and monitor progress.
+    
+{{-- Welcome Section --}}
+<div class="manager-welcome mb-4">
+    <div>
+        <h3>Welcome, Manager! 👋</h3>
+        <p class="mb-0">
+            Here's an overview of your team's tasks and performance.
         </p>
     </div>
+
+    <div class="manager-welcome-icon">
+        <i class="bi bi-speedometer2"></i>
+    </div>
+</div>
+
 
     {{-- Dashboard Summary --}}
     <h4 class="mb-3">Dashboard Summary</h4>

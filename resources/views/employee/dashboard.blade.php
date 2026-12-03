@@ -66,50 +66,147 @@
 
     </div>
 
+   
+{{-- Completion and Progress Chart --}}
+<div class="row g-3 mb-4">
+
     {{-- Completion Percentage --}}
-    <div class="task-card mb-4">
+    <div class="col-lg-8">
+        <div class="task-card h-100 employee-summary-card">
 
-        <h5>My Task Completion</h5>
+            <h5 class="mb-3">My Task Completion</h5>
 
-        <h2>{{ $completionPercentage }}%</h2>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                    <h2 class="mb-0 fw-bold">{{ $completionPercentage }}%</h2>
+                    <small class="text-muted">Overall completion</small>
+                </div>
 
-        <div class="progress mb-2" style="height: 18px;">
+                <div class="text-end">
+                    <strong>{{ $completedTasks }}/{{ $totalTasks }}</strong>
+                    <br>
+                    <small class="text-muted">Tasks completed</small>
+                </div>
+            </div>
 
-            <div class="progress-bar bg-success"
-                 role="progressbar"
-                 style="width: {{ $completionPercentage }}%;"
-                 aria-valuenow="{{ $completionPercentage }}"
-                 aria-valuemin="0"
-                 aria-valuemax="100">
+            <div class="progress" style="height: 10px;">
+                <div class="progress-bar bg-success"
+                     role="progressbar"
+                     style="width: {{ $completionPercentage }}%;"
+                     aria-valuenow="{{ $completionPercentage }}"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                </div>
             </div>
 
         </div>
+    </div>
+
+    {{-- Progress Chart --}}
+    <div class="col-lg-4">
+        <div class="task-card h-100 employee-summary-card">
+
+            <h5 class="mb-2">Task Progress</h5>
+
+            <div class="employee-chart-container">
+                <canvas id="employeeTaskChart"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+   {{-- Assigned Tasks --}}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">My Assigned Tasks</h4>
+    <span class="badge bg-light text-dark border">
+        {{ $totalTasks }} Tasks
+    </span>
+</div>
+
+<div class="row g-3">
+
+@forelse($tasks as $task)
+
+    <div class="col-12 col-xl-6">
+
+        <div class="task-card employee-task-card h-100">
+
+{{-- Task Card Header --}}
+<div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+
+    <div class="flex-grow-1">
+        <h5 class="employee-task-title mb-1">
+            {{ $task->title }}
+        </h5>
 
         <small class="text-muted">
-            {{ $completedTasks }} completed out of {{ $totalTasks }} assigned tasks
+            Task #{{ $task->id }}
         </small>
-
     </div>
 
-    {{-- Task Progress Chart --}}
-    <div class="task-card mb-4">
-
-        <h5 class="mb-3">My Task Progress Chart</h5>
-
-        <div style="max-width: 450px; margin: auto;">
-            <canvas id="employeeTaskChart"></canvas>
-        </div>
-
+    <div>
+        @if($task->priority == 'High')
+            <span class="badge bg-danger-subtle text-danger">
+                <i class="bi bi-flag-fill me-1"></i>High
+            </span>
+        @elseif($task->priority == 'Medium')
+            <span class="badge bg-warning-subtle text-dark">
+                <i class="bi bi-flag me-1"></i>Medium
+            </span>
+        @else
+            <span class="badge bg-success-subtle text-success">
+                <i class="bi bi-flag me-1"></i>Low
+            </span>
+        @endif
     </div>
 
-    {{-- Assigned Tasks --}}
-    <h4 class="mb-3">My Assigned Tasks</h4>
+</div>
 
-    @forelse($tasks as $task)
+{{-- Task Information --}}
+<div class="employee-task-info mb-3">
 
-        <div class="task-card mb-3">
+    <div>
+        <small class="text-muted d-block">Current Status</small>
 
-            <h4>{{ $task->title }}</h4>
+        @if($task->status == 'Completed')
+            <span class="badge bg-primary-subtle text-primary">
+                <i class="bi bi-check-circle me-1"></i>Completed
+            </span>
+        @elseif($task->status == 'In Progress')
+            <span class="badge bg-success-subtle text-success">
+                <i class="bi bi-arrow-repeat me-1"></i>In Progress
+            </span>
+        @else
+            <span class="badge bg-warning-subtle text-dark">
+                <i class="bi bi-hourglass-split me-1"></i>Pending
+            </span>
+        @endif
+    </div>
+
+    <div class="text-end">
+        <small class="text-muted d-block">Due Date</small>
+
+        <strong class="small">
+            @if($task->due_date)
+                {{ \Carbon\Carbon::parse($task->due_date)->format('d M Y') }}
+            @else
+                Not specified
+            @endif
+        </strong>
+    </div>
+
+</div>
+
+{{-- Task Description --}}
+@if($task->description)
+    <p class="employee-task-description mb-3">
+        {{ $task->description }}
+    </p>
+@endif
+
 
 <div class="mb-3">
     <strong>Priority:</strong>
@@ -136,37 +233,47 @@
 
             <p>{{ $task->description }}</p>
 
-            <form action="{{ url('/employee/tasks/' . $task->id . '/status') }}"
-                  method="POST">
+            
+{{-- Update Task Status --}}
+<form action="{{ url('/employee/tasks/' . $task->id . '/status') }}"
+      method="POST"
+      class="employee-status-form mb-3">
 
-                @csrf
+    @csrf
 
-                <label><strong>Update Status:</strong></label>
+    <label class="form-label small fw-semibold">
+        Update Task Status
+    </label>
 
-                <select name="status" class="form-select mb-2">
+    <div class="d-flex gap-2">
 
-                    <option value="Pending"
-                        {{ $task->status == 'Pending' ? 'selected' : '' }}>
-                        Pending
-                    </option>
+        <select name="status" class="form-select form-select-sm">
 
-                    <option value="In Progress"
-                        {{ $task->status == 'In Progress' ? 'selected' : '' }}>
-                        In Progress
-                    </option>
+            <option value="Pending"
+                {{ $task->status == 'Pending' ? 'selected' : '' }}>
+                Pending
+            </option>
 
-                    <option value="Completed"
-                        {{ $task->status == 'Completed' ? 'selected' : '' }}>
-                        Completed
-                    </option>
+            <option value="In Progress"
+                {{ $task->status == 'In Progress' ? 'selected' : '' }}>
+                In Progress
+            </option>
 
-                </select>
+            <option value="Completed"
+                {{ $task->status == 'Completed' ? 'selected' : '' }}>
+                Completed
+            </option>
 
-                <button type="submit" class="btn btn-orange">
-                    Update Status
-                </button>
+        </select>
 
-            </form>
+        <button type="submit" class="btn btn-orange btn-sm">
+            <i class="bi bi-check2 me-1"></i>Update
+        </button>
+
+    </div>
+
+</form>
+
 
             <p class="mt-3 mb-0">
                 <strong>Due Date:</strong>
@@ -322,15 +429,17 @@
 
 </form>
         </div>
-
+</div>
     @empty
 
+       <div class="col-12">
         <div class="alert alert-info">
             No tasks assigned to you yet.
         </div>
+    </div>
 
     @endforelse
-
+</div>
 </div>
 
 {{-- Chart.js --}}
@@ -365,14 +474,25 @@ document.addEventListener('DOMContentLoaded', function () {
         },
 
         options: {
-            responsive: true,
+    responsive: true,
+    maintainAspectRatio: false,
 
-            plugins: {
-                legend: {
-                    position: 'bottom'
+    plugins: {
+        legend: {
+            position: 'bottom',
+            labels: {
+                usePointStyle: true,
+                boxWidth: 8,
+                padding: 12,
+                font: {
+                    size: 11
                 }
             }
         }
+    },
+
+    cutout: '70%'
+}
     });
 
 });

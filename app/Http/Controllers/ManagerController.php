@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Attachment;
 class ManagerController extends Controller
 {
     public function dashboard()
@@ -61,23 +62,42 @@ public function storeTask(Request $request)
         'priority' => 'required|in:Low,Medium,High',
         'due_date' => 'nullable|date',
         'assigned_to' => 'required|exists:users,id',
+        'attachment' => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png,txt|max:5120',
     ]);
 
+    // Check selected employee
     $employee = User::where('role', 'employee')
         ->findOrFail($validated['assigned_to']);
 
-    // Create the task
+    // Create task
     $task = Task::create([
         'title' => $validated['title'],
-        'description' => $validated['description'],
+        'description' => $validated['description'] ?? null,
         'status' => $validated['status'],
         'priority' => $validated['priority'],
-        'due_date' => $validated['due_date'],
+        'due_date' => $validated['due_date'] ?? null,
         'assigned_to' => $employee->id,
         'created_by' => Auth::id(),
     ]);
 
-    // Notify the assigned employee
+    // Upload manager attachment
+    if ($request->hasFile('attachment')) {
+
+        $file = $request->file('attachment');
+
+        $path = $file->store('attachments', 'public');
+
+        Attachment::create([
+            'task_id' => $task->id,
+            'user_id' => Auth::id(),
+            'file_name' => $file->getClientOriginalName(),
+            'file_path' => $path,
+            'file_type' => $file->getClientMimeType(),
+            'file_size' => $file->getSize(),
+        ]);
+    }
+
+    // Notify employee
     $employee->notifications()->create([
         'title' => 'New Task Assigned',
         'message' => 'A new task "' . $task->title . '" has been assigned to you.',
@@ -89,8 +109,6 @@ public function storeTask(Request $request)
         ->with('success', 'Task assigned successfully!');
 }
 
-  
-
 public function taskProgress(Request $request)
 {
     // Validate priority filter
@@ -99,9 +117,10 @@ public function taskProgress(Request $request)
     ]);
 
     // Get tasks with optional priority filter
-    $taskQuery = Task::with([
+   $taskQuery = Task::with([
     'assignedEmployee',
-    'comments.user'
+    'comments.user',
+    'attachments.user'
 ]);
 
     if (!empty($validated['priority'])) {

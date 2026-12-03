@@ -271,15 +271,78 @@
     Task Discussions
 </h4>
 
+<div class="row g-3">
+
 @foreach($tasks as $task)
 
-    <div class="task-card mb-3">
+    <div class="col-12 col-xl-6">
+
+    <div class="task-card h-100 p-3 discussion-card">
 
         <h5>{{ $task->title }}</h5>
 
         <p class="text-muted mb-3">
             Task ID: {{ $task->id }}
         </p>
+
+{{-- Employee Submitted Files --}}
+<hr class="my-3">
+
+<h6>
+    <i class="bi bi-paperclip me-2"></i>
+    Employee Submitted Files
+</h6>
+
+@php
+    $employeeAttachments = $task->attachments->filter(function ($attachment) {
+        return $attachment->user && $attachment->user->role == 'employee';
+    });
+@endphp
+
+@forelse($employeeAttachments as $attachment)
+
+    <div class="border rounded p-3 mb-2">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+            <div>
+                <i class="bi bi-file-earmark-text text-primary me-2"></i>
+
+                <strong>{{ $attachment->file_name }}</strong>
+
+                <br>
+
+                <small class="text-muted">
+                    Uploaded by: {{ $attachment->user->name }}
+                </small>
+
+                <br>
+
+                <small class="text-muted">
+                    Uploaded on:
+                    {{ $attachment->created_at->format('d M Y, h:i A') }}
+                </small>
+            </div>
+
+            <a href="{{ route('attachments.download', $attachment->id) }}"
+               class="btn btn-sm btn-outline-primary">
+
+                <i class="bi bi-download me-1"></i>
+                Download
+
+            </a>
+
+        </div>
+
+    </div>
+
+@empty
+
+    <p class="text-muted">
+        No files submitted by the employee yet.
+    </p>
+
+@endforelse
 
         {{-- Existing Comments --}}
         <h6>Comments</h6>
@@ -372,7 +435,7 @@
         </form>
 
     </div>
-
+</div>
 @endforeach
 </div>
 

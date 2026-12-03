@@ -36,11 +36,7 @@ public function store(Request $request)
     ]);
 
     // Create task
-    dd([
-    'has_file' => $request->hasFile('attachment'),
-    'file' => $request->file('attachment'),
-    'all_inputs' => $request->all(),
-]);
+    
     $task = Task::create([
         'title' => $validated['title'],
         'description' => $validated['description'] ?? null,
