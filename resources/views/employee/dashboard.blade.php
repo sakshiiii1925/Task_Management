@@ -313,13 +313,35 @@
                 </small>
             </div>
 
-            <a href="{{ route('attachments.download', $attachment->id) }}"
-               class="btn btn-sm btn-outline-primary">
+            <div class="d-flex gap-2">
 
-                <i class="bi bi-download me-1"></i>
-                Download
+    {{-- Download Button --}}
+    <a href="{{ route('attachments.download', $attachment->id) }}"
+       class="btn btn-sm btn-outline-primary">
 
-            </a>
+        <i class="bi bi-download me-1"></i>
+        Download
+
+    </a>
+
+    {{-- Delete Button --}}
+    <form action="{{ route('attachments.destroy', $attachment->id) }}"
+          method="POST"
+          onsubmit="return confirm('Are you sure you no longer need this manager file? Delete it permanently?');">
+
+        @csrf
+        @method('DELETE')
+
+        <button type="submit" class="btn btn-sm btn-danger">
+
+            <i class="bi bi-trash me-1"></i>
+            Delete
+
+        </button>
+
+    </form>
+
+</div>
 
         </div>
 

@@ -523,6 +523,146 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
     }
 }
 
+/* Manager Dashboard Welcome */
+.manager-welcome {
+    background: linear-gradient(120deg, #27272a, #3f3f46);
+    color: #ffffff;
+    padding: 24px 28px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.manager-welcome h3 {
+    font-size: 23px;
+    font-weight: 650;
+}
+
+.manager-welcome p {
+    color: #e4e4e7;
+    font-size: 14px;
+}
+
+.manager-welcome-icon {
+    font-size: 42px;
+    color: #fda4af;
+}
+
+/* Manager Summary Cards */
+.manager-stat-card {
+    padding: 17px !important;
+    border-radius: 14px;
+}
+
+.manager-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.manager-stat-card h3 {
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.manager-stat-label {
+    font-size: 12px;
+    color: #71717a;
+    font-weight: 600;
+}
+
+/* Completion Card */
+.manager-completion-card {
+    padding: 20px !important;
+    border-radius: 14px;
+}
+
+/* Chart Cards */
+.manager-chart-card {
+    padding: 20px !important;
+    border-radius: 14px;
+}
+
+.manager-chart-card h5 {
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.manager-status-chart {
+    position: relative;
+    height: 230px;
+    max-width: 300px;
+    margin: 15px auto 0;
+}
+
+.manager-performance-chart {
+    position: relative;
+    height: 260px;
+    margin-top: 15px;
+}
+
+/* Management Options */
+.manager-option-card {
+    padding: 20px !important;
+    border-radius: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.manager-option-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.manager-option-card h5 {
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.manager-option-card p {
+    font-size: 13px;
+    color: #71717a;
+}
+
+.manager-option-card .btn {
+    font-size: 13px;
+}
+
+@media (max-width: 576px) {
+    .manager-welcome {
+        padding: 18px;
+    }
+
+    .manager-welcome h3 {
+        font-size: 19px;
+    }
+
+    .manager-welcome-icon {
+        font-size: 30px;
+    }
+
+    .manager-stat-card {
+        padding: 13px !important;
+    }
+
+    .manager-stat-card h3 {
+        font-size: 23px;
+    }
+
+    .manager-chart-card {
+        padding: 15px !important;
+    }
+
+    .manager-performance-chart {
+        height: 230px;
+    }
+}
+
+
 </style>
     
 </head>

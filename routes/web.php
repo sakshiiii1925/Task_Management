@@ -161,5 +161,9 @@ Route::delete('/comments/{id}', [TaskCommentController::class, 'destroy'])
     Route::get('/attachments/{id}/download',
     [AttachmentController::class, 'download']
 )->name('attachments.download');
+Route::delete('/attachments/{id}', [AttachmentController::class, 'destroy'])
+    ->name('attachments.destroy');
+    Route::get('/employee-files', [AttachmentController::class, 'employeeFiles'])
+    ->name('manager.employee-files');
 
 });

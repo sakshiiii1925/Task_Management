@@ -24,101 +24,142 @@
     </div>
 </div>
 
+{{-- Dashboard Summary --}}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Dashboard Overview</h4>
+    <small class="text-muted">Team statistics</small>
+</div>
 
-    {{-- Dashboard Summary --}}
-    <h4 class="mb-3">Dashboard Summary</h4>
+<div class="row g-3 mb-4">
 
-    <div class="row">
-
-        <div class="col-md-3 mb-3">
-            <div class="task-card h-100">
+    {{-- Total Employees --}}
+    <div class="col-6 col-lg-3">
+        <div class="task-card manager-stat-card h-100">
+            <div class="manager-stat-top">
                 <div class="dashboard-icon">
                     <i class="bi bi-people-fill"></i>
                 </div>
-                <h6>Total Employees</h6>
-                <h3>{{ $totalEmployees }}</h3>
+                <span class="manager-stat-label">Employees</span>
             </div>
+            <h3>{{ $totalEmployees }}</h3>
+            <small class="text-muted">Total employees</small>
         </div>
+    </div>
 
-        <div class="col-md-3 mb-3">
-            <div class="task-card h-100">
+    {{-- Total Tasks --}}
+    <div class="col-6 col-lg-3">
+        <div class="task-card manager-stat-card h-100">
+            <div class="manager-stat-top">
                 <div class="dashboard-icon">
                     <i class="bi bi-list-task"></i>
                 </div>
-                <h6>Total Tasks</h6>
-                <h3>{{ $totalTasks }}</h3>
+                <span class="manager-stat-label">Tasks</span>
             </div>
+            <h3>{{ $totalTasks }}</h3>
+            <small class="text-muted">Total assigned tasks</small>
         </div>
+    </div>
 
-        <div class="col-md-3 mb-3">
-            <div class="task-card h-100">
+    {{-- Completed Tasks --}}
+    <div class="col-6 col-lg-3">
+        <div class="task-card manager-stat-card h-100">
+            <div class="manager-stat-top">
                 <div class="dashboard-icon">
                     <i class="bi bi-check-circle-fill"></i>
                 </div>
-                <h6>Completed Tasks</h6>
-                <h3>{{ $completedTasks }}</h3>
+                <span class="manager-stat-label">Completed</span>
             </div>
+            <h3>{{ $completedTasks }}</h3>
+            <small class="text-muted">Completed tasks</small>
         </div>
+    </div>
 
-        <div class="col-md-3 mb-3">
-            <div class="task-card h-100">
+    {{-- Pending Tasks --}}
+    <div class="col-6 col-lg-3">
+        <div class="task-card manager-stat-card h-100">
+            <div class="manager-stat-top">
                 <div class="dashboard-icon">
                     <i class="bi bi-hourglass-split"></i>
                 </div>
-                <h6>Pending Tasks</h6>
-                <h3>{{ $pendingTasks }}</h3>
+                <span class="manager-stat-label">Pending</span>
             </div>
+            <h3>{{ $pendingTasks }}</h3>
+            <small class="text-muted">Tasks waiting to start</small>
         </div>
-
     </div>
+
+</div>
+   
 
     {{-- Completion Percentage --}}
-    <div class="task-card mb-4">
-        <h5>Overall Task Completion</h5>
+   
+{{-- Overall Task Completion --}}
+<div class="task-card manager-completion-card mb-4">
 
-        <h2>{{ $completionPercentage }}%</h2>
-
-        <div class="progress" style="height: 18px;">
-            <div class="progress-bar bg-success"
-                 role="progressbar"
-                 style="width: {{ $completionPercentage }}%;"
-                 aria-valuenow="{{ $completionPercentage }}"
-                 aria-valuemin="0"
-                 aria-valuemax="100">
-            </div>
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+            <h5 class="mb-1">Overall Task Completion</h5>
+            <small class="text-muted">Team progress overview</small>
         </div>
 
-        <small class="text-muted">
-            {{ $completedTasks }} completed out of {{ $totalTasks }} total tasks
-        </small>
+        <h3 class="mb-0 text-success">{{ $completionPercentage }}%</h3>
     </div>
 
-    {{-- Charts --}}
-    <div class="row mb-4">
+    <div class="progress" style="height: 11px;">
+        <div class="progress-bar bg-success"
+             role="progressbar"
+             style="width: {{ $completionPercentage }}%;"
+             aria-valuenow="{{ $completionPercentage }}"
+             aria-valuemin="0"
+             aria-valuemax="100">
+        </div>
+    </div>
 
-        <div class="col-md-5 mb-4">
-            <div class="task-card h-100">
-                <h5 class="mb-3">Task Status Summary</h5>
+    <small class="text-muted mt-2 d-block">
+        {{ $completedTasks }} completed out of {{ $totalTasks }} total tasks
+    </small>
+
+</div>
+
+
+   
+{{-- Dashboard Charts --}}
+<div class="row g-3 mb-4">
+
+    {{-- Task Status Chart --}}
+    <div class="col-lg-4">
+        <div class="task-card manager-chart-card h-100">
+            <h5 class="mb-1">Task Status Summary</h5>
+            <small class="text-muted">Task distribution</small>
+
+            <div class="manager-status-chart">
                 <canvas id="taskStatusChart"></canvas>
             </div>
         </div>
+    </div>
 
-        <div class="col-md-7 mb-4">
-            <div class="task-card h-100">
-                <h5 class="mb-3">Employee Task Performance</h5>
+    {{-- Employee Performance Chart --}}
+    <div class="col-lg-8">
+        <div class="task-card manager-chart-card h-100">
+            <h5 class="mb-1">Employee Task Performance</h5>
+            <small class="text-muted">Assigned vs completed tasks</small>
+
+            <div class="manager-performance-chart">
                 <canvas id="employeePerformanceChart"></canvas>
             </div>
         </div>
-
     </div>
 
+</div>
+
+
     {{-- Existing Dashboard Options --}}
-    <h4 class="mb-3">Management Options</h4>
+   <h4 class="mb-3">Management Options</h4>
 
     <div class="row">
 
-        <div class="col-md-4 mb-4">
-            <div class="task-card h-100">
+      <div class="col-md-6 col-xl-4">
+           <div class="task-card manager-option-card h-100">
                 <div class="dashboard-icon">
                     <i class="bi bi-people-fill"></i>
                 </div>
@@ -131,8 +172,8 @@
             </div>
         </div>
 
-        <div class="col-md-4 mb-4">
-            <div class="task-card h-100">
+      <div class="col-md-6 col-xl-4">
+            <div class="task-card manager-option-card h-100">
                 <div class="dashboard-icon">
                     <i class="bi bi-clipboard-check-fill"></i>
                 </div>
@@ -145,8 +186,8 @@
             </div>
         </div>
 
-        <div class="col-md-4 mb-4">
-            <div class="task-card h-100">
+        <div class="col-md-6 col-xl-4">
+            <div class="task-card manager-option-card h-100">
                 <div class="dashboard-icon">
                     <i class="bi bi-graph-up-arrow"></i>
                 </div>
@@ -155,9 +196,8 @@
                 <a href="{{ url('/manager/tasks/progress') }}" class="btn btn-orange">View Task Progress</a>
             </div>
         </div>
-
-        <div class="col-md-4 mb-4">
-            <div class="task-card h-100">
+<div class="col-md-6 col-xl-4">
+           <div class="task-card manager-option-card h-100">
                 <div class="dashboard-icon">
                     <i class="bi bi-file-earmark-bar-graph"></i>
                 </div>
@@ -167,8 +207,8 @@
             </div>
         </div>
 
-        <div class="col-md-4 mb-4">
-            <div class="task-card h-100">
+        <div class="col-md-6 col-xl-4">
+           <div class="task-card manager-option-card h-100">
                 <div class="dashboard-icon">
                     <i class="bi bi-people"></i>
                 </div>
@@ -180,7 +220,32 @@
         </div>
 
     </div>
+{{-- Employee Submitted Files --}}
+<div class="col-md-6 col-xl-4">
 
+    <div class="task-card manager-option-card h-100">
+
+        <div class="dashboard-icon">
+            <i class="bi bi-folder2-open"></i>
+        </div>
+
+        <h5>Employee Submitted Files</h5>
+
+        <p>
+            View, download and manage files submitted by employees.
+        </p>
+
+        <a href="{{ route('manager.employee-files') }}"
+           class="btn btn-orange">
+
+            <i class="bi bi-folder2-open me-1"></i>
+            View Submitted Files
+
+        </a>
+
+    </div>
+
+</div>
 </div>
 
 {{-- Chart.js --}}
@@ -207,10 +272,24 @@ document.addEventListener('DOMContentLoaded', function () {
                 ]
             }]
         },
-        options: {
-            responsive: true,
-            maintainAspectRatio: true
+       options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '68%',
+    plugins: {
+        legend: {
+            position: 'bottom',
+            labels: {
+                usePointStyle: true,
+                boxWidth: 8,
+                padding: 12,
+                font: {
+                    size: 11
+                }
+            }
         }
+    }
+}
     });
 
     // Employee Performance Bar Chart
@@ -232,16 +311,29 @@ document.addEventListener('DOMContentLoaded', function () {
             ]
         },
         options: {
-            responsive: true,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        precision: 0
-                    }
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: {
+            position: 'bottom',
+            labels: {
+                usePointStyle: true,
+                boxWidth: 8,
+                font: {
+                    size: 11
                 }
             }
         }
+    },
+    scales: {
+        y: {
+            beginAtZero: true,
+            ticks: {
+                precision: 0
+            }
+        }
+    }
+}
     });
 
 });
